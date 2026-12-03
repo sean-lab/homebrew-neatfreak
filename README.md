@@ -6,7 +6,7 @@
   <p>
     <img src="https://img.shields.io/badge/macOS-14%2B-1677FF?style=flat-square" alt="macOS 14 and later">
     <img src="https://img.shields.io/badge/Apple%20Silicon%20%2B%20Intel-Universal-454545?style=flat-square" alt="Universal app for Apple Silicon and Intel">
-    <img src="https://img.shields.io/badge/release-0.2.18%20preview-805AD5?style=flat-square" alt="0.2.18 preview">
+    <img src="https://img.shields.io/badge/release-0.2.19%20preview-805AD5?style=flat-square" alt="0.2.19 preview">
   </p>
   <p><a href="#install">Install</a> · <a href="#made-for-your-workflow">Features</a> · <a href="https://github.com/sean-lab/homebrew-neatfreak/releases">Releases</a> · <a href="README.ko.md">한국어</a></p>
 </div>
@@ -23,12 +23,13 @@
 
 | Explore | Understand | Take action |
 | :--- | :--- | :--- |
-| Move between folders with history, parent navigation, and an editable path. Keep favorite folders in the sidebar, drag to reorder them, and drop files onto them. Open a folder in Terminal, iTerm, or another terminal app. Search file names across all subfolders, or the text inside files, from the search field. | Calculate folder sizes, including files inside subfolders. See the 100 largest files and folders across all subfolders. See how much space is left on the volume. | Select a range or several files and copy, move, or trash them together. Drag files into folders to move them, out to other apps or the Trash, or drop external files in to copy them. Undo any move, copy, rename, Trash, or new item with ⌘Z. |
-| Sort by column headers and adjust columns and side panels. | Reuse cached size results while navigating and react to filesystem changes. | Preview supported files in the right panel, drag the preview taller or shorter, and choose an app with **Open With**. Compress items into a zip, and extract zip and tar archives next to them. |
+| Move between folders with history (also with a mouse's back and forward buttons or a three-finger swipe), **Recent Folders** in the Go menu, parent navigation, and an editable path. Keep favorite folders in the sidebar, drag to reorder them, and drop files onto them. Open a folder in Terminal, iTerm, or another terminal app. Search file names across all subfolders, or the text inside files, from the search field. | Calculate folder sizes, including files inside subfolders. See the 100 largest files and folders across all subfolders. See where the space went on a **Disk map**, three levels deep, and select any block to trash it or show it in Finder. See how much space is left on the volume. | Select a range or several files and copy, move, duplicate, or trash them together. Drag files into folders to move them (onto another drive, or with Option held, they are copied, as in Finder), out to other apps or the Trash, or drop external files in to copy them. Undo any move, copy, rename, Trash, or new item with ⌘Z. |
+| Sort by column headers and adjust columns and side panels; the sort order and list or grid view are remembered. Apps and document packages open as in Finder, and **Show Package Contents** goes inside. Right-click a folder or file in Finder and choose **Open in NeatFreak** (under Services when Finder groups them), or drop a folder on the Dock icon. | Reuse cached size results while navigating and react to filesystem changes. | Preview supported files in the right panel, drag the preview taller or shorter, and choose an app with **Open With**. Compress items into a zip, and extract zip and tar archives next to them. |
+| Open iCloud Drive and cloud folders such as OneDrive, Dropbox, and Google Drive from **Cloud** in the sidebar, and mounted network volumes from **Network**, with an eject button. | In folders with online-only files, see the size on this Mac next to the size including the cloud, see where each item's contents are in the **Status** column, and rank the largest files and folders either way. | Online-only files download only when you ask: previews and grid tiles use the cloud's thumbnails, **Download original** brings a file down, content search skips them, and copying, moving out of the cloud, compressing, or extracting asks first. Files that can't go to the Trash are deleted only after you confirm. In cloud folders, downloaded files that were only a look are marked, and **Remove Download** takes their downloads off your Mac while the files stay in the cloud. |
 
 Create folders and empty files from the **+** button or context menu. Browse **All items**, **Folders**, or **Files**, with file types grouped under Files. Wide lists scroll horizontally when the preview panel is open. In Git repositories, the right panel shows the current branch, remotes, and a colored commit graph.
 
-**Comfortable on your Mac.** Light, dark, or system appearance. English, 한국어, 日本語, and 简体中文. Native keyboard shortcuts and macOS file-type icons.
+**Comfortable on your Mac.** Light, dark, or system appearance. English, 한국어, 日本語, and 简体中文, including the menus macOS draws. Native keyboard shortcuts, macOS file-type icons, and VoiceOver labels for the file list and its buttons.
 
 **Your files stay local.** No account to create and no file uploads. NeatFreak works with the files and folders you browse on your Mac. The app itself only goes online for a daily check for a new version, which you can switch off in Settings.
 
@@ -42,7 +43,7 @@ Requires **macOS 14 Sonoma or later**. One universal app supports **Apple Silico
 
 Prefer a manual download? Get the ZIP from [Releases](https://github.com/sean-lab/homebrew-neatfreak/releases), extract it, and move `NeatFreak.app` to Applications.
 
-> **Preview release:** 0.2.18 is ad-hoc signed and not notarized by Apple. macOS may require approval in **System Settings → Privacy & Security** before opening it. This cask does not bypass Gatekeeper or change security settings.
+> **Preview release:** 0.2.19 is ad-hoc signed and not notarized by Apple. macOS may require approval in **System Settings → Privacy & Security** before opening it. This cask does not bypass Gatekeeper or change security settings.
 
 Already installed manually? Quit NeatFreak and move the existing app out of `/Applications` before installing with Homebrew. Your documents are unaffected.
 
@@ -51,14 +52,17 @@ Already installed manually? Quit NeatFreak and move the existing app out of `/Ap
 | Shortcut | Action |
 | :--- | :--- |
 | `↑` / `↓` | Move the file selection |
+| Type a name | Select the first item whose name starts with what you type |
 | `⌘` + click / `⇧` + click | Add to selection / select a range |
-| `⌘A` | Select all visible items when the file list has focus |
+| `⌘A` / `⌥⌘A` | Select all visible items when the file list has focus / clear the selection |
+| `⌘D` | Duplicate the selected items |
 | `⌘[` / `⌘]` | Go back / forward |
 | `⌘↑` | Open the enclosing folder |
 | `⇧⌘G` | Edit the folder path; press Return to go |
 | `⌃⌘T` | Add the selected folders, or the current one, to Favorites |
 | `⌘F` | Search; choose this folder or all subfolders, names or contents. Esc clears the search |
 | `⇧⌘N` | Create a folder |
+| `⌃⌘N` | Create a folder and move the selected items into it |
 | `⌘R` | Refresh the folder |
 | `⌘Z` / `⇧⌘Z` | Undo / redo the last file operation |
 | `⌘,` | Open Settings |

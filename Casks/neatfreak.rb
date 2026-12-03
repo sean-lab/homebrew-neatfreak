@@ -1,6 +1,6 @@
 cask "neatfreak" do
-  version "0.2.18"
-  sha256 "433b00c3b86507d5d6074040296004aea81fee4f4dd4c540ea5bb966afbe0bb7"
+  version "0.2.19"
+  sha256 "2bebe6975c3a83ff90b100dd3824a5fd95c2948b1de9f174eaeb6cea70e5d8e7"
 
   url "https://github.com/sean-lab/homebrew-neatfreak/releases/download/v#{version}/NeatFreak-#{version}-universal.zip"
   name "NeatFreak"
